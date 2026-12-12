@@ -6,6 +6,16 @@
     <meta name="theme-color" content="#0b100d" />
     <meta name="description" content="AI Gym Coach — a privacy-first squat form analysis workspace." />
     <title>AI Gym Coach</title>
+    <script>
+      (function (l) {
+        var params = new URLSearchParams(l.search);
+        var p = params.get('p');
+        if (p) {
+          var base = l.pathname.replace(/\/$/, '');
+          window.history.replaceState(null, '', base + (p.charAt(0) === '/' ? p : '/' + p));
+        }
+      })(window.location);
+    </script>
   </head>
   <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

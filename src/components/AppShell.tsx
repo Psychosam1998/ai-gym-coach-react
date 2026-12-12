@@ -11,15 +11,15 @@ export function AppShell({children,name}:{children:ReactNode;name:string}){
  const [menu,setMenu]=useState(false); const location=useLocation();
  useEffect(()=>setMenu(false),[location.pathname]);
  return <div className="app-shell">
-  <aside className="sidebar"><NavLink className="brand" to="/"><img src="/assets/icons/brand-mark.svg"/><span>AI GYM <b>COACH</b></span></NavLink>
+  <aside className="sidebar"><NavLink className="brand" to="/"><img src={`${import.meta.env.BASE_URL}assets/icons/brand-mark.svg`}/><span>AI GYM <b>COACH</b></span></NavLink>
    <div className="nav-group-label">WORKSPACE</div>{primary.map(item=><Item key={item.to} {...item}/>)}
    <div className="nav-group-label nav-secondary-label">PERSONAL</div>{secondary.map(item=><Item key={item.to} {...item}/>)}
    <div className="sidebar-bottom"><div className="privacy-mini"><span className="privacy-dot"/><div><b>Private workspace</b><small>Videos stay on this device</small></div></div><NavLink to="/profile" className="profile-mini"><div className="avatar">{name.slice(0,1).toUpperCase()}</div><div><b>{name}</b><small>Personal profile</small></div><UserRound size={16}/></NavLink></div>
   </aside>
-  <main className="main-area"><header className="mobile-header"><button className="mobile-menu" onClick={()=>setMenu(true)} aria-label="Open menu"><span/><span/><span/></button><NavLink to="/" className="brand"><img src="/assets/icons/brand-mark.svg"/><span>AI GYM <b>COACH</b></span></NavLink><NavLink to="/notifications" className="mobile-bell" aria-label="Notifications"><Bell size={19}/></NavLink></header>
+  <main className="main-area"><header className="mobile-header"><button className="mobile-menu" onClick={()=>setMenu(true)} aria-label="Open menu"><span/><span/><span/></button><NavLink to="/" className="brand"><img src={`${import.meta.env.BASE_URL}assets/icons/brand-mark.svg`}/><span>AI GYM <b>COACH</b></span></NavLink><NavLink to="/notifications" className="mobile-bell" aria-label="Notifications"><Bell size={19}/></NavLink></header>
    <div className="content-wrap">{children}</div>
   </main>
   <nav className="mobile-bottom-nav"><Item to="/" label="Home" icon={Home}/><Item to="/analysis" label="Analyse" icon={Video}/><Item to="/library" label="Exercises" icon={Dumbbell}/><Item to="/profile" label="Profile" icon={UserRound}/></nav>
-  {menu&&<div className="mobile-drawer-backdrop" onClick={()=>setMenu(false)}><div className="mobile-drawer" onClick={e=>e.stopPropagation()}><div className="drawer-head"><span className="brand"><img src="/assets/icons/brand-mark.svg"/><b>AI GYM COACH</b></span><button onClick={()=>setMenu(false)} aria-label="Close menu"><X/></button></div>{[...primary,...secondary].map(item=><Item key={item.to} {...item} onClick={()=>setMenu(false)}/>)}</div></div>}
+  {menu&&<div className="mobile-drawer-backdrop" onClick={()=>setMenu(false)}><div className="mobile-drawer" onClick={e=>e.stopPropagation()}><div className="drawer-head"><span className="brand"><img src={`${import.meta.env.BASE_URL}assets/icons/brand-mark.svg`}/><b>AI GYM COACH</b></span><button onClick={()=>setMenu(false)} aria-label="Close menu"><X/></button></div>{[...primary,...secondary].map(item=><Item key={item.to} {...item} onClick={()=>setMenu(false)}/>)}</div></div>}
  </div>
 }

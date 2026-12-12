@@ -23,4 +23,4 @@ function Workspace(){
   <Route path="*" element={<Navigate to="/" replace/>}/>
  </Routes></AppShell>;
 }
-export default function App(){return <BrowserRouter><Workspace/></BrowserRouter>;}
+export default function App(){return <BrowserRouter basename={import.meta.env.BASE_URL}><Workspace/></BrowserRouter>;}

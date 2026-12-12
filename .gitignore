@@ -11,6 +11,7 @@ dist/
 *.pem
 
 # Personal workout videos & temporary recordings
+sample-videos/
 *.mp4
 *.mov
 *.webm
