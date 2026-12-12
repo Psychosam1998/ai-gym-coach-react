@@ -134,24 +134,122 @@ export function extractFrameMetrics(
   return { knee, torso };
 }
 
+export type SquatPhase = 'standing' | 'descending' | 'bottom' | 'ascending';
+
 /**
- * Count approximate squat cycles from sampled knee angles using the baseline
- * three-phase state transitions (`standing` -> `descending` -> `bottom` -> `standing`).
+ * Configurable knee-angle state machine parameters.
+ *
+ * Note: Default angle values (135/110/155 deg) preserve the baseline prototype
+ * landmarks and are NOT claimed as universal biomechanical standards across all
+ * body proportions or camera angles. Hysteresis bands, minimum excursion, and
+ * missing-frame limits reduce false positives from landmark jitter and gaps.
  */
-export function countSquatReps(values: readonly FrameMetric[]): number {
+export interface SquatRepConfig {
+  descentEnterDeg: number;
+  standingReturnDeg: number;
+  bottomEnterDeg: number;
+  bottomExitDeg: number;
+  standingCompleteDeg: number;
+  minExcursionDeg: number;
+  minBottomFrames: number;
+  maxConsecutiveMissingFrames: number;
+}
+
+export const DEFAULT_SQUAT_REP_CONFIG: SquatRepConfig = {
+  descentEnterDeg: 135,
+  standingReturnDeg: 150,
+  bottomEnterDeg: 110,
+  bottomExitDeg: 122,
+  standingCompleteDeg: 155,
+  minExcursionDeg: 40,
+  minBottomFrames: 1,
+  maxConsecutiveMissingFrames: 2,
+};
+
+/**
+ * Count approximate squat cycles from sampled knee angles using a four-phase
+ * hysteresis state machine (`standing` -> `descending` -> `bottom` -> `ascending` -> `standing`).
+ */
+export function countSquatReps(
+  values: readonly FrameMetric[],
+  config: Partial<SquatRepConfig> = {},
+): number {
+  const cfg: SquatRepConfig = { ...DEFAULT_SQUAT_REP_CONFIG, ...config };
+
   let repCount = 0;
-  let phase: 'standing' | 'descending' | 'bottom' = 'standing';
+  let phase: SquatPhase = 'standing';
+  let peakStandingKnee: number | null = null;
+  let minBottomKnee: number | null = null;
+  let bottomFrames = 0;
+  let consecutiveMissing = 0;
+
+  const resetToStanding = (standingKnee: number | null) => {
+    phase = 'standing';
+    peakStandingKnee = standingKnee;
+    minBottomKnee = null;
+    bottomFrames = 0;
+  };
+
+  const hasSufficientEvidence = () =>
+    bottomFrames >= cfg.minBottomFrames &&
+    peakStandingKnee !== null &&
+    minBottomKnee !== null &&
+    peakStandingKnee - minBottomKnee >= cfg.minExcursionDeg;
 
   for (const value of values) {
-    if (value.knee === null) continue;
+    if (value.knee === null) {
+      consecutiveMissing++;
+      if (consecutiveMissing > cfg.maxConsecutiveMissingFrames) {
+        resetToStanding(null);
+      }
+      continue;
+    }
 
-    if (phase === 'standing' && value.knee < 135) {
-      phase = 'descending';
-    } else if (phase === 'descending' && value.knee < 110) {
-      phase = 'bottom';
-    } else if (phase === 'bottom' && value.knee > 155) {
-      repCount++;
-      phase = 'standing';
+    const knee = value.knee;
+    consecutiveMissing = 0;
+
+    if (phase === 'standing') {
+      peakStandingKnee =
+        peakStandingKnee === null ? knee : Math.max(peakStandingKnee, knee);
+      if (knee < cfg.descentEnterDeg) {
+        phase = 'descending';
+        minBottomKnee = null;
+        bottomFrames = 0;
+      }
+    } else if (phase === 'descending') {
+      if (knee < cfg.bottomEnterDeg) {
+        phase = 'bottom';
+        minBottomKnee = knee;
+        bottomFrames = 1;
+      } else if (knee >= cfg.standingReturnDeg) {
+        resetToStanding(knee);
+      }
+    } else if (phase === 'bottom') {
+      minBottomKnee =
+        minBottomKnee === null ? knee : Math.min(minBottomKnee, knee);
+
+      if (knee < cfg.bottomExitDeg) {
+        bottomFrames++;
+      } else if (knee >= cfg.standingCompleteDeg) {
+        if (hasSufficientEvidence()) {
+          repCount++;
+        }
+        resetToStanding(knee);
+      } else {
+        phase = 'ascending';
+      }
+    } else if (phase === 'ascending') {
+      if (knee < cfg.bottomEnterDeg) {
+        phase = 'bottom';
+        minBottomKnee =
+          minBottomKnee === null ? knee : Math.min(minBottomKnee, knee);
+        bottomFrames++;
+      } else if (knee >= cfg.standingCompleteDeg) {
+        if (hasSufficientEvidence()) {
+          repCount++;
+        }
+        resetToStanding(knee);
+      }
     }
   }
 
