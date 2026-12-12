@@ -6,6 +6,7 @@ import {
   type FrameMetric,
   type PoseReport,
 } from './squatAnalysis';
+import { buildSamplingPlan } from './videoSampling';
 
 export type { PoseReport };
 
@@ -26,10 +27,6 @@ export const WASM_URLS = [
   `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_WASM_VERSION}/wasm`,
   `https://unpkg.com/@mediapipe/tasks-vision@${MEDIAPIPE_WASM_VERSION}/wasm`,
 ];
-
-const TARGET_FPS = 2;
-const MAX_FRAMES = 60;
-const MIN_FRAMES = 4;
 
 let loader: Promise<LandmarkerHandle> | null = null;
 // MediaPipe VIDEO mode requires strictly increasing timestamps across the lifetime of a PoseLandmarker instance.
@@ -265,17 +262,14 @@ export async function analyzeSquatVideo(
     canvas.width = width;
     canvas.height = height;
 
-    const frames = Math.max(MIN_FRAMES, Math.min(MAX_FRAMES, Math.ceil(duration * TARGET_FPS)));
+    const plan = buildSamplingPlan(duration);
     const values: FrameMetric[] = [];
     const runOffsetMs = lastVideoTimestampMs + 100;
 
-    for (let i = 0; i < frames; i++) {
+    for (let i = 0; i < plan.frameCount; i++) {
       throwIfAborted(signal);
 
-      const time = Math.min(
-        Math.max(0.05, duration - 0.05),
-        Math.max(0.05, i * (duration / frames)),
-      );
+      const time = plan.timestamps[i];
       await seek(video, time, signal);
       throwIfAborted(signal);
 
@@ -306,11 +300,11 @@ export async function analyzeSquatVideo(
       const { knee, torso } = extractFrameMetrics(result.landmarks[0], width, height);
 
       values.push({ time, knee, torso });
-      onProgress(Math.round(((i + 1) / frames) * 100));
+      onProgress(Math.round(((i + 1) / plan.frameCount) * 100));
       await yieldToMain();
     }
 
-    return buildPoseReport(values, frames);
+    return buildPoseReport(values, plan.frameCount);
   } finally {
     canvas.width = 0;
     canvas.height = 0;
