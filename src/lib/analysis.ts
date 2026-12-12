@@ -1,3 +1,5 @@
+import { resolveFiniteDuration } from './mediaCompatibility';
+
 export interface VideoValidation { valid: boolean; reason?: string; duration: number; width: number; height: number; }
 const MAX_BYTES = 250 * 1024 * 1024;
 const MIN_DURATION = 2;
@@ -9,8 +11,23 @@ export async function validateVideo(file: File): Promise<VideoValidation> {
   try {
     const meta=await new Promise<VideoValidation>((resolve)=>{
       const video=document.createElement('video'); video.preload='metadata';
-      const finish=(result:VideoValidation)=>{video.src='';resolve(result);};
-      video.onloadedmetadata=()=>{const duration=Number.isFinite(video.duration)?video.duration:0; const width=video.videoWidth; const height=video.videoHeight; if (!width||!height) finish({valid:false,reason:'The video dimensions could not be read.',duration,width,height}); else if(duration<MIN_DURATION||duration>MAX_DURATION) finish({valid:false,reason:'Use a clip between 2 and 30 seconds.',duration,width,height}); else if(Math.max(width,height)<480||Math.min(width,height)<360) finish({valid:false,reason:'Use a video with a long edge of at least 480 px and a short edge of at least 360 px (landscape or portrait).',duration,width,height}); else finish({valid:true,duration,width,height});};
+      const finish=(result:VideoValidation)=>{
+        video.onloadedmetadata=null;
+        video.onerror=null;
+        video.removeAttribute('src');
+        video.load();
+        resolve(result);
+      };
+      video.onloadedmetadata=()=>{
+        void (async()=>{
+          const duration=await resolveFiniteDuration(video);
+          const width=video.videoWidth; const height=video.videoHeight;
+          if (!width||!height) finish({valid:false,reason:'The video dimensions could not be read.',duration,width,height});
+          else if(duration<MIN_DURATION||duration>MAX_DURATION) finish({valid:false,reason:'Use a clip between 2 and 30 seconds.',duration,width,height});
+          else if(Math.max(width,height)<480||Math.min(width,height)<360) finish({valid:false,reason:'Use a video with a long edge of at least 480 px and a short edge of at least 360 px (landscape or portrait).',duration,width,height});
+          else finish({valid:true,duration,width,height});
+        })();
+      };
       video.onerror=()=>finish({valid:false,reason:'The video could not be decoded by this browser.',duration:0,width:0,height:0}); video.src=url;
     }); return meta;
   } finally { URL.revokeObjectURL(url); }

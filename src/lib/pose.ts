@@ -1,4 +1,5 @@
 import { FilesetResolver, PoseLandmarker } from '@mediapipe/tasks-vision';
+import { resolveFiniteDuration } from './mediaCompatibility';
 import {
   buildPoseReport,
   computeAnalysisDimensions,
@@ -154,13 +155,17 @@ function yieldToMain(): Promise<void> {
   });
 }
 
+const MEDIA_STEP_TIMEOUT_MS = 15000;
+
 function waitForMetadata(video: HTMLVideoElement, signal?: AbortSignal): Promise<void> {
   if (video.readyState >= 1) {
     return Promise.resolve();
   }
 
   return new Promise((resolve, reject) => {
+    let timerId: ReturnType<typeof setTimeout> | undefined;
     const cleanup = () => {
+      if (timerId !== undefined) clearTimeout(timerId);
       video.removeEventListener('loadedmetadata', done);
       video.removeEventListener('error', fail);
       signal?.removeEventListener('abort', onAbort);
@@ -183,6 +188,11 @@ function waitForMetadata(video: HTMLVideoElement, signal?: AbortSignal): Promise
       return;
     }
 
+    timerId = setTimeout(() => {
+      cleanup();
+      reject(new Error('Timed out while reading video metadata.'));
+    }, MEDIA_STEP_TIMEOUT_MS);
+
     video.addEventListener('loadedmetadata', done, { once: true });
     video.addEventListener('error', fail, { once: true });
     signal?.addEventListener('abort', onAbort, { once: true });
@@ -195,7 +205,9 @@ function seek(video: HTMLVideoElement, time: number, signal?: AbortSignal): Prom
   }
 
   return new Promise((resolve, reject) => {
+    let timerId: ReturnType<typeof setTimeout> | undefined;
     const cleanup = () => {
+      if (timerId !== undefined) clearTimeout(timerId);
       video.removeEventListener('seeked', done);
       video.removeEventListener('error', fail);
       signal?.removeEventListener('abort', onAbort);
@@ -217,6 +229,11 @@ function seek(video: HTMLVideoElement, time: number, signal?: AbortSignal): Prom
       onAbort();
       return;
     }
+
+    timerId = setTimeout(() => {
+      cleanup();
+      reject(new Error('Timed out while seeking video frame.'));
+    }, MEDIA_STEP_TIMEOUT_MS);
 
     video.addEventListener('seeked', done, { once: true });
     video.addEventListener('error', fail, { once: true });
@@ -253,7 +270,7 @@ export async function analyzeSquatVideo(
   try {
     await waitForMetadata(video, signal);
 
-    const duration = video.duration;
+    const duration = await resolveFiniteDuration(video, signal);
     if (!Number.isFinite(duration) || duration <= 0) {
       throw new Error('The selected video has no valid duration.');
     }
