@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Personal workout videos & temporary recordings
+*.mp4
+*.mov
+*.webm
+*.m4v
+*.avi
+*.mkv
+squat-recording-*
+*.tmp
+*.temp

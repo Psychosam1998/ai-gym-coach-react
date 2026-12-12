@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="206" viewBox="0 0 480 206">
+  <defs>
+    <clipPath id="clip0"><rect width="480" height="206" rx="15" ry="15"/></clipPath>
+    <clipPath id="clip1"><path d="M15 0L465 0A15 15 0 0 1 480 15L480 191A15 15 0 0 1 465 206L15 206A15 15 0 0 1 0 191L0 15A15 15 0 0 1 15 0Z"/></clipPath>
+    <clipPath id="clip2"><path d="M0 90A90 90 0 1 1 180 90A90 90 0 1 1 0 90Z"/></clipPath>
+    <clipPath id="clip3"><path d="M0 8A8 8 0 1 1 16 8A8 8 0 1 1 0 8Z"/></clipPath>
+    <clipPath id="clip4"><path d="M0 7A7 7 0 1 1 14 7A7 7 0 1 1 0 7Z"/></clipPath>
+    <clipPath id="clip5"><path d="M0 6.5A6.5 6.5 0 1 1 13 6.5A6.5 6.5 0 1 1 0 6.5Z"/></clipPath>
+    <clipPath id="clip6"><path d="M0 8A8 8 0 1 1 16 8A8 8 0 1 1 0 8Z"/></clipPath>
+    <clipPath id="clip7"><path d="M0 8.5A8.5 8.5 0 1 1 17 8.5A8.5 8.5 0 1 1 0 8.5Z"/></clipPath>
+    <clipPath id="clip8"><path d="M0 7A7 7 0 1 1 14 7A7 7 0 1 1 0 7Z"/></clipPath>
+    <clipPath id="clip9"><path d="M10 0L95 0A10 10 0 0 1 105 10L105 34A10 10 0 0 1 95 44L10 44A10 10 0 0 1 0 34L0 10A10 10 0 0 1 10 0Z"/></clipPath>
+  </defs>
+  <g>
+    <rect width="480" height="206" rx="15" ry="15" fill="#111A14"/>
+    <path d="M15 0L465 0A15 15 0 0 1 480 15L480 191A15 15 0 0 1 465 206L15 206A15 15 0 0 1 0 191L0 15A15 15 0 0 1 15 0Z" fill="none" stroke="#30402F" stroke-width="2" clip-path="url(#clip1)"/>
+    <g clip-path="url(#clip0)">
+      <g transform="translate(112, -75)" opacity="0.55"><ellipse cx="125" cy="125" rx="125" ry="125" fill="#243524"/></g>
+      <g transform="translate(145, -45)" opacity="0.55"><path d="M0 90A90 90 0 1 1 180 90A90 90 0 1 1 0 90Z" fill="none" stroke="#42583D" stroke-width="2" clip-path="url(#clip2)"/></g>
+      <g transform="translate(16, 13)"><text font-family="Inter" font-size="9" font-weight="700" fill="#91A18F" letter-spacing="1.2" xml:space="preserve"><tspan x="0" y="8.77">POSE ESTIMATION PREVIEW</tspan></text></g>
+      <g transform="translate(350, 13)"><rect width="73" height="24" rx="7" ry="7" fill="#243323"/><g transform="translate(8, 9.5)"><ellipse cx="2.5" cy="2.5" rx="2.5" ry="2.5" fill="#C5F36B"/></g><g transform="translate(18, 6.5)"><text font-family="Inter" font-size="9" font-weight="650" fill="#C5F36B" xml:space="preserve"><tspan x="0" y="8.77">SIDE VIEW</tspan></text></g></g>
+      <g transform="translate(203, 75)"><path d="M21 0L0 50" fill="none" stroke="#C5F36B" stroke-width="6" stroke-linecap="round"/></g>
+      <g transform="translate(224, 75)"><path d="M0 0L47 12L84 16" fill="none" stroke="#D5E6CD" stroke-width="5" stroke-linecap="round"/></g>
+      <g transform="translate(203, 125)"><path d="M0 0L67 37" fill="none" stroke="#C5F36B" stroke-width="6" stroke-linecap="round"/></g>
+      <g transform="translate(242, 162)"><path d="M28 0L0 36" fill="none" stroke="#C5F36B" stroke-width="6" stroke-linecap="round"/></g>
+      <g transform="translate(242, 198)"><path d="M0 0L49 1" fill="none" stroke="#D5E6CD" stroke-width="5" stroke-linecap="round"/></g>
+      <g transform="translate(224, 63)"><path d="M2 0L0 12" fill="none" stroke="#D5E6CD" stroke-width="4" stroke-linecap="round"/></g>
+      <g transform="translate(204, 32)"><ellipse cx="16.5" cy="16.5" rx="16.5" ry="16.5" fill="#D9E8D1"/></g>
+      <g transform="translate(216, 67)"><ellipse cx="8" cy="8" rx="8" ry="8" fill="#C5F36B"/><path d="M0 8A8 8 0 1 1 16 8A8 8 0 1 1 0 8Z" fill="none" stroke="#142016" stroke-width="4" clip-path="url(#clip3)"/></g>
+      <g transform="translate(264, 80)"><ellipse cx="7" cy="7" rx="7" ry="7" fill="#C5F36B"/><path d="M0 7A7 7 0 1 1 14 7A7 7 0 1 1 0 7Z" fill="none" stroke="#142016" stroke-width="4" clip-path="url(#clip4)"/></g>
+      <g transform="translate(301, 84)"><ellipse cx="6.5" cy="6.5" rx="6.5" ry="6.5" fill="#D9E8D1"/><path d="M0 6.5A6.5 6.5 0 1 1 13 6.5A6.5 6.5 0 1 1 0 6.5Z" fill="none" stroke="#142016" stroke-width="4" clip-path="url(#clip5)"/></g>
+      <g transform="translate(195, 117)"><ellipse cx="8" cy="8" rx="8" ry="8" fill="#C5F36B"/><path d="M0 8A8 8 0 1 1 16 8A8 8 0 1 1 0 8Z" fill="none" stroke="#142016" stroke-width="4" clip-path="url(#clip6)"/></g>
+      <g transform="translate(262, 154)"><ellipse cx="8.5" cy="8.5" rx="8.5" ry="8.5" fill="#C5F36B"/><path d="M0 8.5A8.5 8.5 0 1 1 17 8.5A8.5 8.5 0 1 1 0 8.5Z" fill="none" stroke="#142016" stroke-width="4" clip-path="url(#clip7)"/></g>
+      <g transform="translate(235, 191)"><ellipse cx="7" cy="7" rx="7" ry="7" fill="#D9E8D1"/><path d="M0 7A7 7 0 1 1 14 7A7 7 0 1 1 0 7Z" fill="none" stroke="#142016" stroke-width="4" clip-path="url(#clip8)"/></g>
+      <g transform="translate(294, 144)"><rect width="105" height="44" rx="10" ry="10" fill="#202C22"/><path d="M10 0L95 0A10 10 0 0 1 105 10L105 34A10 10 0 0 1 95 44L10 44A10 10 0 0 1 0 34L0 10A10 10 0 0 1 10 0Z" fill="none" stroke="#3A4B35" stroke-width="2" clip-path="url(#clip9)"/><g transform="translate(8, 8)"><text font-family="Inter" font-size="9" fill="#91A18F" xml:space="preserve"><tspan x="0" y="8.77">KNEE ANGLE</tspan></text></g><g transform="translate(8, 22)"><text font-family="Inter" font-size="15" font-weight="750" fill="#C5F36B" xml:space="preserve"><tspan x="0" y="14.46">92°</tspan></text></g></g>
+      <g transform="translate(16, 184)"><text font-family="Inter" font-size="9" fill="#8A968B" xml:space="preserve"><tspan x="0" y="8.77">ILLUSTRATIVE LANDMARKS · NOT LIVE DATA</tspan></text></g>
+    </g>
+  </g>
+</svg>
