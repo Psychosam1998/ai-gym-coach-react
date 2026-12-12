@@ -19,10 +19,10 @@ interface LandmarkerHandle {
 const MODEL_URL =
   'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
 
-// Must match the installed @mediapipe/tasks-vision version in package-lock.json.
-const MEDIAPIPE_WASM_VERSION = '0.10.35';
+// Must match the pinned @mediapipe/tasks-vision version in package.json and package-lock.json.
+export const MEDIAPIPE_WASM_VERSION = '0.10.35';
 
-const WASM_URLS = [
+export const WASM_URLS = [
   `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_WASM_VERSION}/wasm`,
   `https://unpkg.com/@mediapipe/tasks-vision@${MEDIAPIPE_WASM_VERSION}/wasm`,
 ];
